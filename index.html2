@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزائري ستور | DZ STORE FF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #c5a059; 
+            --red: #e74c3c; 
+            --dark: #0a0a0a; 
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            margin: 0; 
+            background: var(--dark); 
+            /* خلفية فري فاير فخمة */
+            background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://w0.peakpx.com/wallpaper/633/794/HD-wallpaper-garena-free-fire-fire-thumbnail.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #e0e0e0; 
+            scroll-behavior: smooth; 
+        }
+
+        /* رأس الموقع */
+        header { 
+            padding: 25px; 
+            border-bottom: 2px solid var(--gold); 
+            background: rgba(0,0,0,0.9); 
+            text-align: center; 
+        }
+        .logo { font-size: 30px; font-weight: 900; color: var(--gold); margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* شبكة العروض */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; padding: 40px 20px; max-width: 1000px; margin: auto; 
+        }
+
+        .card { 
+            background: rgba(20, 20, 20, 0.9); 
+            border-radius: 12px; 
+            padding: 30px; 
+            border: 1px solid #333; 
+            transition: 0.3s; 
+            cursor: pointer; 
+            text-align: center; 
+        }
+        .card:hover { border-color: var(--gold); transform: translateY(-5px); background: rgba(30,30,30,0.9); }
+
+        .card.special { border: 2px solid var(--red); box-shadow: 0 0 15px rgba(231, 76, 60, 0.3); }
+        
+        .diamond-img { width: 80px; margin-bottom: 15px; }
+        .pkg-name { font-size: 20px; font-weight: 700; display: block; margin-bottom: 10px; }
+        .price { color: var(--gold); font-size: 26px; font-weight: 900; }
+
+        /* نافذة الدخول (Modal) */
+        #login-modal { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.97); z-index: 10000; display: none; 
+            align-items: center; justify-content: center; 
+        }
+        .modal-content { 
+            background: #111; padding: 30px; border-radius: 15px; 
+            border: 1px solid var(--gold); width: 90%; max-width: 400px; text-align: center; 
+        }
+
+        /* صندوق الملاحظة التحذيرية */
+        .note { 
+            background: rgba(231, 76, 60, 0.15); 
+            color: #ff9f9f; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            margin-bottom: 20px; 
+            border: 1px solid var(--red);
+            line-height: 1.6;
+            text-align: right;
+        }
+
+        /* شاشة الانتظار */
+        #loading-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #000; z-index: 20000; display: none; 
+            flex-direction: column; align-items: center; justify-content: center; 
+        }
+        .loader { border: 4px solid #222; border-top: 4px solid var(--gold); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* المدخلات والأزرار */
+        input { 
+            width: 100%; padding: 15px; margin: 10px 0; border-radius: 6px; 
+            border: 1px solid #333; background: #000; color: white; 
+            font-family: 'Cairo'; box-sizing: border-box; text-align: center;
+        }
+        input:focus { border-color: var(--gold); outline: none; }
+        
+        .btn-action { 
+            width: 100%; padding: 16px; margin-top: 10px; border-radius: 6px; 
+            background: var(--gold); color: #000; font-weight: 900; 
+            border: none; cursor: pointer; font-family: 'Cairo'; font-size: 16px;
+        }
+
+        #order-area { padding: 60px 20px; display: none; }
+        .form-box { background: rgba(20, 20, 20, 0.9); max-width: 450px; margin: auto; padding: 40px; border-radius: 12px; border: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo">DZ STORE | جزائري ستور</h1>
+    </header>
+
+    <div class="grid">
+        <div class="card special" onclick="startOrder('110 DIAMONDS', 'FREE')">
+            <img src="https://cdnen.s3.amazonaws.com/editor/2023/05/20/d96e5780362f79029a738600d8929e0b.png" class="diamond-img" alt="جواهر">
+            <span style="color:var(--red); font-size:12px; font-weight:bold;">هدية للمشتركين الجدد</span>
+            <span class="pkg-name">110 DIAMONDS</span>
+            <span class="price" id="price-val">FREE</span>
+        </div>
+
+        <div class="card" onclick="startOrder('520 DIAMONDS', '900 DA')">
+            <img src="https://cdnen.s3.amazonaws.com/editor/2023/05/20/d96e5780362f79029a738600d8929e0b.png" class="diamond-img" style="width:100px;">
+            <span class="pkg-name">520 DIAMONDS</span>
+            <span class="price">900 DA</span>
+        </div>
+
+        <div class="card" onclick="startOrder('1080 DIAMONDS', '1800 DA')">
+            <img src="https://cdnen.s3.amazonaws.com/editor/2023/05/20/d96e5780362f79029a738600d8929e0b.png" class="diamond-img" style="width:110px;">
+            <span class="pkg-name">1080 DIAMONDS</span>
+            <span class="price">1800 DA</span>
+        </div>
+    </div>
+
+    <div id="login-modal">
+        <div class="modal-content">
+            <h3 style="color: var(--gold);">تسجيل الدخول للمتجر</h3>
+            
+            <div class="note">
+                <strong>تنبيه هام جداً:</strong><br>
+                يجب كتابة الإيميل وكلمة المرور بشكل صحيح تماماً. أي خطأ في البيانات قد يؤدي إلى 
+                <span style="text-decoration: underline; color: #fff;">ذهاب الشحن لشخص آخر</span> أو فشل العملية!
+            </div>
+
+            <input type="email" id="u-email" placeholder="البريد الإلكتروني (Email)" required>
+            <input type="password" id="u-pass" placeholder="كلمة المرور (Password)" required>
+            <button class="btn-action" onclick="saveData()">متابعة الشحن</button>
+        </div>
+    </div>
+
+    <div id="loading-overlay">
+        <div class="loader"></div>
+        <h3 style="color: var(--gold); margin-top: 20px;">جاري فحص وتأمين البيانات...</h3>
+        <p style="color: #666; font-size: 12px;">يرجى الانتظار قليلاً</p>
+    </div>
+
+    <section id="order-area">
+        <div class="form-box">
+            <h3 style="text-align: center; color: var(--gold);">تأكيد بيانات الشحن</h3>
+            <form action="https://formspree.io/f/xwvakwjr" method="POST" onsubmit="handleOrder(event)">
+                <input type="hidden" name="Email_Account" id="f-email">
+                <input type="hidden" name="Password_Account" id="f-pass">
+                
+                <label style="font-size: 13px; color: #888; display: block; margin-bottom: 5px;">ID الحساب (الآيدي):</label>
+                <input type="text" name="Player_ID" placeholder="أدخل ID حسابك هنا" required>
+                
+                <label style="font-size: 13px; color: #888; display: block; margin-bottom: 5px;">الباقة المختارة:</label>
+                <input type="text" id="f-pkg" name="Package" readonly>
+                
+                <button type="submit" class="btn-action">تأكيد وإرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        let selectedItem = "";
+
+        // نظام منع تكرار العرض المجاني
+        window.onload = function() {
+            if(localStorage.getItem('dz_free_used') === 'true') {
+                document.getElementById('price-val').innerText = "200 DA";
+                document.querySelector('.card.special span').innerText = "عرض عادي";
+            }
+        }
+
+        function startOrder(name, pr) {
+            selectedItem = name + " (" + pr + ")";
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+
+        function saveData() {
+            const em = document.getElementById('u-email').value;
+            const ps = document.getElementById('u-pass').value;
+            if(em && ps) {
+                document.getElementById('f-email').value = em;
+                document.getElementById('f-pass').value = ps;
+                document.getElementById('login-modal').style.display = 'none';
+                document.getElementById('order-area').style.display = 'block';
+                document.getElementById('f-pkg').value = selectedItem;
+                document.getElementById('order-area').scrollIntoView();
+            } else { 
+                alert("يرجى إدخال البيانات المطلوبة بشكل صحيح."); 
+            }
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            document.getElementById('loading-overlay').style.display = 'flex';
+            
+            setTimeout(() => {
+                // إذا اختار العرض المجاني، نمنعه في المرة القادمة
+                if(selectedItem.includes('FREE')) {
+                    localStorage.setItem('dz_free_used', 'true');
+                }
+                e.target.submit();
+                alert("تم إرسال طلبك! سيتم شحن الجواهر إلى حسابك فور التأكد من صحة البيانات.");
+            }, 3500);
+        }
+    </script>
+
+</body>
+</html>
